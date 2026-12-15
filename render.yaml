@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: autotouch-webhook-starter
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTOTOUCH_API_KEY
+        sync: false
+      - key: AUTOTOUCH_API_BASE_URL
+        value: https://app.autotouch.ai/api
+      - key: WEBHOOK_SIGNING_SECRET
+        generateValue: true
+      - key: SYNC_COMPANIES
+        value: "true"
