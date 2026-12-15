@@ -21,7 +21,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const apiKey = env.AUTOTOUCH_API_KEY?.trim() || null;
   const rawBaseUrl = env.AUTOTOUCH_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL;
   const apiBaseUrl = rawBaseUrl.replace(/\/+$/, "");
-  const webhookSigningSecret = env.WEBHOOK_SIGNING_SECRET?.trim() || null;
+  const webhookSigningSecret =
+    env.WEBHOOK_SIGNING_SECRET?.trim() || env.AUTOTOUCH_WEBHOOK_SECRET?.trim() || null;
   const syncCompanies = parseBoolean(env.SYNC_COMPANIES, true);
   const explicitDryRun = parseBoolean(env.DRY_RUN, false);
 

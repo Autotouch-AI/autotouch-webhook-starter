@@ -4,9 +4,11 @@ A lightweight, zero-runtime-dependency TypeScript starter template that receives
 
 Built to deploy in one click on **Vercel**, **Render**, **Railway**, **Netlify**, or **Fly.io** — with an interactive status UI at `/` so you can inspect configuration and test webhooks immediately after deployment.
 
+**Live Demo:** [https://autotouch-webhook-starter.vercel.app](https://autotouch-webhook-starter.vercel.app)
+
 ## One-Click Deploy
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAutotouch-AI%2Fautotouch-webhook-starter&env=AUTOTOUCH_API_KEY,WEBHOOK_SIGNING_SECRET&envDescription=Autotouch%20AI%20Developer%20API%20Key%20(Settings%20%E2%86%92%20Developer%20API%20Keys)%20and%20optional%20HMAC-SHA256%20signing%20secret&envLink=https%3A%2F%2Fwww.autotouch.ai%2Fdocs%2Fapi%2Fquickstart&project-name=autotouch-webhook-starter&repository-name=autotouch-webhook-starter)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAutotouch-AI%2Fautotouch-webhook-starter&project-name=autotouch-webhook-starter&repository-name=autotouch-webhook-starter&demo-title=Autotouch%20AI%20Webhook%20%26%20Lead%20Sync%20Starter&demo-description=Zero-dependency%20TypeScript%20inbound%20webhook%20receiver%20and%20B2B%20lead%2Fcompany%20sync%20starter%20for%20Autotouch%20AI.&demo-url=https%3A%2F%2Fautotouch-webhook-starter.vercel.app)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Autotouch-AI/autotouch-webhook-starter)
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2FAutotouch-AI%2Fautotouch-webhook-starter)
 
@@ -38,7 +40,7 @@ Copy `.env.example` to `.env` for local development:
 | --- | --- | --- | --- |
 | `AUTOTOUCH_API_KEY` | For live sync | _(empty -> dry-run)_ | Scoped Developer API Key from Autotouch (`Settings -> Developer API Keys`) with `leads:read`, `leads:write`, `companies:read`, `companies:write` |
 | `AUTOTOUCH_API_BASE_URL` | No | `https://app.autotouch.ai/api` | Autotouch AI REST API base URL |
-| `WEBHOOK_SIGNING_SECRET` | No | _(empty)_ | HMAC-SHA256 secret for verifying `X-Autotouch-Signature` / `X-Webhook-Signature` |
+| `WEBHOOK_SIGNING_SECRET` | No | _(empty)_ | HMAC-SHA256 secret for verifying `X-Autotouch-Signature` / `X-Webhook-Signature` (also accepts `AUTOTOUCH_WEBHOOK_SECRET`) |
 | `SYNC_COMPANIES` | No | `true` | Automatically lookup/create the company record when a company domain is present |
 | `DRY_RUN` | No | `false` | Force dry-run mode even when `AUTOTOUCH_API_KEY` is configured |
 | `PORT` | No | `3000` | Listening port for standalone Node server (Render, Railway, Fly.io, Docker, local) |
@@ -95,7 +97,7 @@ Click **Deploy with Vercel** above or run:
 npx vercel
 ```
 
-`vercel.json` routes all requests to the serverless TypeScript entrypoint at `api/index.ts`.
+Vercel automatically detects `src/app.ts` as the Node.js TypeScript entrypoint and serves static files from `public/` (no required environment variables to boot in dry-run preview mode; add `AUTOTOUCH_API_KEY` in Project Settings when ready for live sync).
 
 ### Render (Blueprint)
 

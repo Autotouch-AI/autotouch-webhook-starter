@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { AutotouchApiError, AutotouchClient, syncLeadToAutotouch, type FetchLike } from "./autotouch.js";
 import { loadConfig } from "./config.js";
+import { createNodeHandler } from "./node-adapter.js";
 import type { AppConfig, DeliveryEvent } from "./types.js";
 import { renderStatusPage } from "./ui.js";
 import { parseInboundWebhookPayload, verifyWebhookSignature } from "./webhook.js";
@@ -227,3 +228,4 @@ export function createApp(deps: AppDependencies = {}) {
 }
 
 export const defaultHandleRequest = createApp();
+export default createNodeHandler(defaultHandleRequest);

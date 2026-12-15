@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import test from "node:test";
 import { createApp } from "../src/app.js";
+import { loadConfig } from "../src/config.js";
 import { createNodeHandler } from "../src/node-adapter.js";
 import type { AppConfig } from "../src/types.js";
 import { computeHmacSignature } from "../src/webhook.js";
@@ -27,6 +28,9 @@ test("GET / renders status dashboard linking to Autotouch AI", async () => {
   const html = await res.text();
   assert.match(html, /https:\/\/www\.autotouch\.ai/);
   assert.match(html, /POST \/api\/webhook\/inbound/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  assert.match(html, /name="twitter:card"/);
 });
 
 test("GET /api/health returns service metadata", async () => {
@@ -178,4 +182,15 @@ test("Node HTTP server adapter handles live requests end-to-end", async () => {
       server.close((err) => (err ? reject(err) : resolve())),
     );
   }
+});
+
+test("loadConfig boots cleanly in dry-run mode when env vars are unset and accepts AUTOTOUCH_WEBHOOK_SECRET alias", () => {
+  const emptyCfg = loadConfig({});
+  assert.equal(emptyCfg.dryRun, true);
+  assert.equal(emptyCfg.apiKey, null);
+  assert.equal(emptyCfg.webhookSigningSecret, null);
+
+  const aliasCfg = loadConfig({ AUTOTOUCH_WEBHOOK_SECRET: "alias-secret" });
+  assert.equal(aliasCfg.webhookSigningSecret, "alias-secret");
+  assert.equal(aliasCfg.dryRun, true);
 });

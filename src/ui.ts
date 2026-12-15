@@ -13,6 +13,14 @@ export function renderStatusPage(config: AppConfig): string {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Autotouch AI — Inbound Webhook &amp; Lead Sync Starter</title>
   <meta name="description" content="Receive inbound form and CRM webhooks, validate payloads, and sync B2B leads and companies to Autotouch AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Autotouch AI" />
+  <meta property="og:title" content="Autotouch AI — Inbound Webhook &amp; Lead Sync Starter" />
+  <meta property="og:description" content="Zero-dependency TypeScript starter template to receive inbound form and CRM webhooks, validate payloads, and sync B2B leads and companies to Autotouch AI." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Autotouch AI — Inbound Webhook &amp; Lead Sync Starter" />
+  <meta name="twitter:description" content="Receive inbound form and CRM webhooks, validate payloads, and sync B2B leads and companies to Autotouch AI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 22L16 8l7 14h-3.4l-3.6-7.6L12.4 22H9z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0b0e14;
@@ -248,7 +256,7 @@ export function renderStatusPage(config: AppConfig): string {
 
       <section class="card">
         <h2>Quick cURL Example</h2>
-        <pre>curl -X POST "\${BASE_URL}/api/webhook/inbound" \\
+        <pre id="curl-example">curl -X POST "\${BASE_URL}/api/webhook/inbound" \\
   -H "Content-Type: application/json" \\
   -d '{
     "email": "alex@acme.com",
@@ -325,6 +333,11 @@ export function renderStatusPage(config: AppConfig): string {
         output.textContent = "Request error: " + String(err);
       }
     });
+
+    const curlEl = document.getElementById("curl-example");
+    if (curlEl && window.location && window.location.origin && window.location.origin.startsWith("http")) {
+      curlEl.textContent = curlEl.textContent.replace("\${BASE_URL}", window.location.origin);
+    }
 
     loadEvents();
   </script>
